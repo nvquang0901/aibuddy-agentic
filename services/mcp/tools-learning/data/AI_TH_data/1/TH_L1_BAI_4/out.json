@@ -1,0 +1,78 @@
+{
+  "lessons": [
+    {
+      "lesson_number": "Bài 4",
+      "lesson_name": "Máy có nghe được không?",
+      "tasks": [
+        {
+          "task_name": "Nhiệm vụ 1: Trò chơi \"Bạn nghe thấy gì?\"",
+          "task_number": 1,
+          "interactions": [
+            {
+              "type": "1",
+              "user_prompt": "Chào bạn",
+              "ai_response": "Xin chào!"
+            },
+            {
+              "type": "1",
+              "user_prompt": "Bạn có nghe thấy mình không?",
+              "ai_response": "Mình nghe rõ bạn nói."
+            },
+            {
+              "type": "1",
+              "user_prompt": "Bạn tên là gì?",
+              "ai_response": "Mình tên là AI Buddy"
+            },
+            {
+              "type": "1",
+              "user_prompt": "Bạn thích ăn gì?",
+              "ai_response": "Mình thích ăn táo và chuối"
+            }
+          ]
+        },
+        {
+          "task_name": "Nhiệm vụ 2: Thử thách “Nói đúng lệnh”",
+          "task_number": 2,
+          "interactions": [
+            {
+              "type": "3",
+              "user_prompt": "Bật nhạc",
+              "ai_response": "AI Buddy cần bật ngẫu nhiên 1 trong 3 bài: Em yêu trường em / Bắc kim thang / Trống cơm",
+              "action": {
+                "command": "play_media",
+                "selection_type": "random",
+                "media_list": [
+                  "/static/1/songs/Bắc-Kim-Thang.mp3",
+                  "/static/1/songs/Em-Yêu-Trường-Em.mp3",
+                  "/static/1/songs/Trống-Cơm.mp3"
+                ]
+              }
+            },
+            {
+              "type": "3",
+              "user_prompt": "Kể chuyện",
+              "ai_response": "Cô bé quàng khăn đỏ",
+              "response_title": "Cô bé quàng khăn đỏ",
+              "action": {
+                "command": "send_story",
+                "media_list": [
+                  "Ngày xưa, có một cô bé rất ngoan ngoãn và dễ thương, ai gặp cũng yêu mến. Bà ngoại của bé thương bé nhất, tặng bé một chiếc khăn choàng đỏ xinh đẹp. Bé rất thích, đi đâu cũng quàng, nên mọi người gọi là Cô bé quàng khăn đỏ.\n\nMột hôm, mẹ bảo bé: “Bà ngoại con đang ốm. Con mang giỏ bánh và sữa này sang cho bà, nhớ đi thẳng đường, không được la cà và cũng không được nói chuyện với người lạ.” Cô bé vâng lời và lên đường.\n\nKhi đi qua rừng, bé gặp chó sói. Sói vốn gian ác, nhưng giả vờ thân thiện hỏi: “Cháu đi đâu đấy?” Ngây thơ, bé đáp: “Cháu mang bánh cho bà ngoại ở cuối con đường.” Sói nghĩ thầm: “Món ngon đây rồi, ta sẽ ăn cả bà lẫn cháu!”\n\nSói bèn dụ bé hái hoa để chậm lại, rồi nhanh chóng chạy đến nhà bà. Sói gõ cửa, giả giọng cô bé, bà tưởng thật nên mở cửa. Sói lập tức nuốt chửng bà, mặc quần áo của bà rồi nằm lên giường giả dạng.\n\nKhi cô bé đến nơi, thấy “bà” trông khác lạ. “Bà ơi, sao mắt bà to thế?” – “Để bà nhìn con rõ hơn!” – “Tai bà sao to thế?” – “Để bà nghe con rõ hơn!” – “Miệng bà sao to thế?” – “Để bà ăn thịt con ngon hơn!” Nói xong, sói liền nhảy bổ ra định nuốt cô bé.\n\nNgay lúc đó, bác thợ săn đi ngang nghe tiếng kêu, vội chạy vào, giết chết con sói, cứu bà ngoại ra khỏi bụng sói, đồng thời cứu cả cô bé.\n\nTừ hôm ấy, Cô bé quàng khăn đỏ hứa sẽ luôn nghe lời mẹ, không bao giờ nán lại bên đường hay trò chuyện với người lạ nữa."
+                ]
+              }
+            },
+            {
+              "type": "4",
+              "user_prompt": "Làm toán",
+              "ai_response": "AI Buddy cần hiển thị phép toán cộng đơn giản (như 3+2=?)",
+              "action": {
+                "command": "generate_math_problem",
+                "problem_type": "addition",
+                "difficulty": "simple_random"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

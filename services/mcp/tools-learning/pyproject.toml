@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-tools-learning"
+version = "0.1.0"
+description = "MCP Tools for Learning - KB Search, Quiz, Vision, Music, and Content tools"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "AI Buddy Team" }
+]
+dependencies = [
+    "mcp>=1.25.0,<2.0.0",
+    "fastapi>=0.104.0",
+    "uvicorn>=0.24.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.0.0",
+    "httpx>=0.27.0",
+    "structlog>=24.1.0",
+    "anyio>=4.5",
+    # Embedding & Search
+    "sentence-transformers>=2.2.0",
+    "qdrant-client>=1.7.0",
+    # Quiz & NLP
+    "rapidfuzz>=3.0.0",
+    # Vision
+    "anthropic>=0.18.0",
+    "pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "httpx>=0.25.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["src"]

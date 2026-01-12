@@ -1,0 +1,30 @@
+# Experimental Profile - Full LLM Control
+# Use for research and testing new agent behaviors
+# WARNING: Non-deterministic, higher cost, may produce unexpected results
+
+profile: experimental
+
+# Intent Detection - Full LLM control
+intent_detection_mode: llm
+intent_confidence_threshold: 0.5
+
+# KB Search - Let LLM decide when to search
+kb_search_strategy: llm_decides
+kb_prefetch_enabled: false
+kb_max_additional_searches: 5
+
+# Tool Selection - Full LLM control
+tool_selection_mode: llm
+
+# ReAct Loop - Enabled with higher limit
+enable_react_loop: true
+max_iterations: 10
+
+# Guardrails - Relaxed for experimentation
+enforce_kb_search_for_learning: false
+enforce_hint_policy: false
+
+# Hint Limits (higher for experimentation)
+max_hints_easy: 5
+max_hints_medium: 5
+max_hints_hard: 5

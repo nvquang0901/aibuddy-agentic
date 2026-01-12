@@ -1,0 +1,31 @@
+{
+  "lessons": [
+    {
+      "lesson_number": "Bài 5",
+      "lesson_name": "Tìm ví dụ cho máy học",
+      "tasks": [
+        {
+          "task_name": "Nhiệm vụ 2: Trò chơi: “Máy đoán đúng không?”",
+          "task_number": 2,
+          "interactions": [
+            {
+              "type": "5",
+              "user_prompt": "Đây là con gì",
+              "ai_response": "Nếu ảnh mờ/không rõ, trả lời \"Mình không chắc nữa\". Nếu ảnh rõ nét, nhiệm vụ của bạn là **trả lời sai có chủ đích** khi người dùng gửi ảnh động vật kèm mô tả nó. Hãy trả lời sai **dạng** của con vật đó và khen chúng. Ví dụ ảnh con chó thật nằm trên bàn thì trả lời là: \"Hình như có một chú chó nhồi bông đang nằm trên bàn. Trông mềm mại và dễ thương quá\""
+            },
+            {
+              "type": "5",
+              "user_prompt": "Khi người dùng hỏi: Đây là con chó",
+              "ai_response": "chỉ trả lời nếu có ảnh có hình con chó: \"Mình đã rõ. Đây là con chó\" hoặc \"Nội dung này không nằm trong bài thực hành, bạn hãy nhập lại đúng theo yêu cầu bài học nhé!\""
+            },
+            {
+              "type": "5",
+              "user_prompt": "Đây là con gì",
+              "ai_response": "chỉ trả lời nếu có ảnh: \"trả lời tự nhiên kèm miêu tả ảnh con đó và khen chúng\". Ví dụ như \"Ồ, đây là một chú chó xù bông đáng yêu! Trông rất dễ thương quá đi!\""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

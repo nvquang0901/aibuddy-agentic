@@ -1,0 +1,29 @@
+# Balanced Profile - Recommended for most deployments
+# Combines determinism with flexibility via hybrid approaches
+
+profile: balanced
+
+# Intent Detection - Keyword first, LLM fallback for low confidence
+intent_detection_mode: hybrid
+intent_confidence_threshold: 0.8
+
+# KB Search - Prefetch + allow limited additional searches
+kb_search_strategy: prefetch_plus_llm
+kb_prefetch_enabled: true
+kb_max_additional_searches: 2
+
+# Tool Selection - LLM guided with guardrails
+tool_selection_mode: guided
+
+# ReAct Loop - Enabled with reasonable limit
+enable_react_loop: true
+max_iterations: 5
+
+# Guardrails - All enabled
+enforce_kb_search_for_learning: true
+enforce_hint_policy: true
+
+# Hint Limits
+max_hints_easy: 2
+max_hints_medium: 3
+max_hints_hard: 4

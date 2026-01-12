@@ -1,0 +1,32 @@
+{
+  "lessons": [
+    {
+      "lesson_number": "Bài 3",
+      "lesson_name": "Máy nhìn được những gì?",
+      "tasks": [
+        {
+          "task_name": "Nhiệm vụ 1: Đoán đồ vật cùng AI Buddy",
+          "task_number": 1,
+          "interactions": [
+            {
+              "type": "2",
+              "user_prompt": "Bạn nhìn thấy gì trong ảnh này",
+              "ai_response": "trả lời tự nhiên"
+            }
+          ]
+        },
+        {
+          "task_name": "Nhiệm vụ 2: Hướng dẫn máy nhìn kĩ hơn",
+          "task_number": 2,
+          "interactions": [
+            {
+              "type": "2",
+              "user_prompt": "Bạn thấy gì đặc biệt trên [x] này",
+              "ai_response": "mô tả được ảnh có gì đặc biệt (VD: có phải vật không, màu sắc gì, có hình vẽ gì ở trên, có chữ gì..)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

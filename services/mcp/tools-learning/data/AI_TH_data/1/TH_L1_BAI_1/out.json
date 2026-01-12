@@ -1,0 +1,64 @@
+{
+  "lessons": [
+    {
+      "lesson_number": "Bài 1",
+      "lesson_name": "Máy thông minh",
+      "tasks": [
+        {
+          "task_name": "Nhiệm vụ 3: Trò chuyện cùng AI Buddy",
+          "task_number": 3,
+          "interactions": [
+            {
+              "type": "1",
+              "user_prompt": "Xin chào bạn",
+              "ai_response": "Chào bạn"
+            },
+            {
+              "type": "1",
+              "user_prompt": "Mình tên là [x]. Bạn tên là gì",
+              "ai_response": "Mình là AI Buddy",
+              "parameters": "x là tên bất kỳ"
+            },
+            {
+              "type": "2",
+              "user_prompt": "Mình gọi bạn là [x] được không",
+              "ai_response": "Tất nhiên rồi, bạn có thể gọi mình là [x]",
+              "parameters": "Học sinh thay đổi tên gọi AI Buddy là x theo ý thích"
+            },
+            {
+              "type": "1",
+              "user_prompt": "Bạn học lớp mấy",
+              "ai_response": "Mình học lớp 1"
+            }
+          ]
+        },
+        {
+          "task_name": "Nhiệm vụ 4: học từ vựng",
+          "task_number": 4,
+          "interactions": [
+            {
+              "type": "1",
+              "user_prompt": "Chó",
+              "ai_response": "Dog"
+            },
+            {
+              "type": "1",
+              "user_prompt": "Mèo",
+              "ai_response": "Cat"
+            },
+            {
+              "type": "1",
+              "user_prompt": "Sách",
+              "ai_response": "Book"
+            },
+            {
+              "type": "1",
+              "user_prompt": "Bàn",
+              "ai_response": "Table"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

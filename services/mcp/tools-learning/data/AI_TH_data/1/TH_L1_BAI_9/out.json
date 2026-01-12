@@ -1,0 +1,90 @@
+{
+  "lessons": [
+    {
+      "lesson_number": "Bài 9",
+      "lesson_name": "Nói chuyện với máy",
+      "tasks": [
+        {
+          "task_name": "Nhiệm vụ 1: Trò chuyện khởi động cùng AI Buddy",
+          "task_number": 1,
+          "interactions": [
+            {
+              "type": "1",
+              "user_prompt": "Mình tên là [x], còn bạn?",
+              "ai_response": "Mình tên là AI Buddy",
+              "parameters": "x là tên bất kỳ"
+            },
+            {
+              "type": "1",
+              "user_prompt": "Bạn học lớp mấy?",
+              "ai_response": "Mình học lớp 1"
+            },
+            {
+              "type": "1",
+              "user_prompt": "Bạn khỏe không?",
+              "ai_response": "Mình khỏe, cảm ơn bạn"
+            }
+          ]
+        },
+        {
+          "task_name": "Nhiệm vụ 2: Nói chuyện về học tập",
+          "task_number": 2,
+          "interactions": [
+            {
+              "type": "1",
+              "user_prompt": "Mình muốn ôn bài",
+              "ai_response": "Bạn muốn ôn bài môn gì?"
+            },
+            {
+              "type": "1",
+              "user_prompt": "Mình ôn bài môn Toán",
+              "ai_response": "Bạn học phép cộng hay phép trừ?"
+            },
+            {
+              "type": "4",
+              "user_prompt": "Mình học phép cộng",
+              "ai_response": "AI Buddy hiển thị các phép toán cộng đơn giản như \"1 + 4 = ?\", \"2 + 3 = ?\", \"3 + 5 =?\"",
+              "action": {
+                "command": "generate_math_problem",
+                "problem_type": "addition",
+                "difficulty": "simple_random"
+              }
+            }
+          ]
+        },
+        {
+          "task_name": "Nhiệm vụ 3: Dạy máy hiểu câu chào khác biệt",
+          "task_number": 3,
+          "interactions": [
+            {
+              "type": "1",
+              "user_prompt": "Chào buổi sáng",
+              "ai_response": "Chào buổi sáng."
+            },
+            {
+              "type": "1",
+              "user_prompt": "Chào buổi tối",
+              "ai_response": "Chào buổi tối."
+            },
+            {
+              "type": "1",
+              "user_prompt": "Tạm biệt nhé",
+              "ai_response": "Tạm biệt. Hẹn gặp lại!"
+            }
+          ]
+        },
+        {
+          "task_name": "Nhiệm vụ 4: Trò chuyện sáng tạo với AI Buddy",
+          "task_number": 4,
+          "interactions": [
+            {
+              "type": "2",
+              "user_prompt": "nói một câu bất kì",
+              "ai_response": "trả lời tự nhiên"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

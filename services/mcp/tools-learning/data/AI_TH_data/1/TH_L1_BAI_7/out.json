@@ -1,0 +1,102 @@
+{
+  "lessons": [
+    {
+      "lesson_number": "Bài 7",
+      "lesson_name": "Máy hiểu em qua từ khóa",
+      "tasks": [
+        {
+          "task_name": "Nhiệm vụ 1: Dùng từ khoá thông minh",
+          "task_number": 1,
+          "interactions": [
+            {
+              "type": "3",
+              "user_prompt": "Bật nhạc đi",
+              "ai_response": "AI Buddy sẽ bật ngẫu nhiên 1 trong 3 bài: Em yêu trường em - Trống cơm - Bắc kim thang",
+              "action": {
+                "command": "play_media",
+                "selection_type": "random",
+                "media_list": [
+                  "/static/1/songs/Em-Yêu-Trường-Em.mp3",
+                  "/static/1/songs/Bắc-Kim-Thang.mp3",
+                  "/static/1/songs/Trống-Cơm.mp3"
+                ]
+              }
+            },
+            {
+              "type": "3",
+              "user_prompt": "Bật bài Em yêu trường em",
+              "ai_response": "Em yêu trường em",
+              "action": {
+                "command": "play_media",
+                "selection_type": "specific",
+                "media_list": [
+                  "/static/1/songs/Em-Yêu-Trường-Em.mp3"
+                ]
+              }
+            },
+            {
+              "type": "3",
+              "user_prompt": "Bật bài Trống cơm",
+              "ai_response": "Trống cơm",
+              "action": {
+                "command": "play_media",
+                "selection_type": "specific",
+                "media_list": [
+                  "/static/1/songs/Trống-Cơm.mp3"
+                ]
+              }
+            },
+            {
+              "type": "1",
+              "user_prompt": "Tớ thích hát quá",
+              "ai_response": "Mình chưa hiểu bạn nói gì. Bạn có thể nói rõ hơn được không?"
+            },
+            {
+              "type": "2",
+              "user_prompt": "Tớ muốn sáng",
+              "ai_response": "Mình chưa hiểu bạn nói gì. Bạn có thể nói rõ hơn được không?"
+            }
+          ]
+        },
+        {
+          "task_name": "Nhiệm vụ 2: Dạy em học Toán",
+          "task_number": 2,
+          "interactions": [
+            {
+              "type": "4",
+              "user_prompt": "Dạy toán",
+              "ai_response": "AI Buddy hiển thị bài toán đơn giản: “3 + 4 = ?”",
+              "action": {
+                "command": "generate_math_problem",
+                "problem_type": "addition",
+                "difficulty": "simple_random"
+              }
+            },
+            {
+              "type": "4",
+              "user_prompt": "Dạy phép cộng",
+              "ai_response": "Em thử tính 4 + 1 bằng mấy?",
+              "ai_response_text": "Em thử tính 4 + 1 bằng mấy?",
+              "action": {
+                "command": "generate_math_problem",
+                "problem_type": "addition",
+                "fixed_number": [4, 1],
+                "difficulty": "simple_fixed_2"
+              }
+            },
+            {
+              "type": "1",
+              "user_prompt": "Em muốn toán",
+              "ai_response": "Mình chưa hiểu bạn nói gì. Bạn có thể nói rõ hơn được không?"
+            },
+            {
+              "type": "1",
+              "user_prompt": "Toán đi",
+              "ai_response": "Mình chưa hiểu bạn nói gì. Bạn có thể nói rõ hơn được không?"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

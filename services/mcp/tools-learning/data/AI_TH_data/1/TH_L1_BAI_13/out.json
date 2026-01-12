@@ -1,0 +1,37 @@
+{
+  "lessons": [
+    {
+      "lesson_number": "Bài 13",
+      "lesson_name": "Máy thông minh giúp gì cho em?",
+      "tasks": [
+        {
+          "task_name": "Nhiệm vụ 1: Học tiếng Anh cùng AI Buddy",
+          "task_number": 1,
+          "interactions": [
+            {
+              "type": "2",
+              "user_prompt": "Từ quả táo trong tiếng Anh là gì",
+              "ai_response": "dịch từ và chỉ trả về kết quả Tiếng Anh, không giải thích thêm"
+            },
+            {
+              "type": "2",
+              "user_prompt": "Bạn đọc từ bàn bằng tiếng Anh được không",
+              "ai_response": "dịch từ cần đọc và trả về từ Tiếng Anh, không giải thích thêm (Ví dụ: table)"
+            }
+          ]
+        },
+        {
+          "task_name": "Nhiệm vụ 2: Đặt yêu cầu cho máy",
+          "task_number": 2,
+          "interactions": [
+            {
+              "type": "2",
+              "user_prompt": "Sắp xếp các số theo thứ tự từ nhỏ đến lớn",
+              "ai_response": "trả lời \"Các số theo thứ tự từ nhỏ đến lớn là:\" và sắp xếp các số"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

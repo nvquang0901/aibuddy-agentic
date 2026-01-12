@@ -1,0 +1,37 @@
+{
+  "lessons": [
+    {
+      "lesson_number": "Bài 5",
+      "lesson_name": "Máy nghe tiếng động quanh em",
+      "tasks": [
+        {
+          "task_name": "Nhiệm vụ 1: Quan sát phản ứng của máy khi nghe thấy giọng nói to, nhỏ khác nhau",
+          "task_number": 1,
+          "interactions": [
+            {
+              "type": "2",
+              "user_prompt": "Chào bạn",
+              "ai_response": "Nếu câu hỏi rõ, trả lời \"Xin chào\". Nếu câu hỏi không rõ, trả lời \"Mình chưa nghe rõ bạn nói gì\""
+            }
+          ]
+        },
+        {
+          "task_name": "Nhiệm vụ 2: Thử nói các câu khác nhau và quan sát phản ứng của máy",
+          "task_number": 2,
+          "interactions": [
+            {
+              "type": "1",
+              "user_prompt": "Bạn có nghe thấy mình không?",
+              "ai_response": "Mình nghe thấy rõ bạn nói"
+            },
+            {
+              "type": "2",
+              "user_prompt": "nói một câu bất kì",
+              "ai_response": "trả lời tự nhiên"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

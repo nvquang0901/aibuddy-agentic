@@ -1,0 +1,26 @@
+{
+  "lessons": [
+    {
+      "lesson_number": "Bài 8",
+      "lesson_name": "Máy phân loại giống con người",
+      "tasks": [
+        {
+          "task_name": "Nhiệm vụ 2: Phân loại hình ảnh con vật với AI Buddy",
+          "task_number": 2,
+          "interactions": [
+            {
+              "type": "6",
+              "user_prompt": "Bạn thấy gì trong hình ảnh này",
+              "ai_response": "trả lời tự nhiên"
+            },
+            {
+              "type": "6",
+              "user_prompt": "Làm sao bạn phân biệt được chú chó và chú mèo trong hình ảnh này",
+              "ai_response": "trả lời tự nhiên bắt đầu câu với: Để phân biệt, tớ sẽ nhìn vào tai, mũi, hình dáng mặt và đuôi đó!.... "
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

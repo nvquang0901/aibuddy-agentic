@@ -1,0 +1,135 @@
+# ============================================
+# AI Buddy Agentic - Docker Ignore
+# ============================================
+# Reduces build context size for faster builds
+
+# IMPORTANT: Include shared libs and services for root context builds
+!libs/
+!services/
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+env/
+.env.local
+.env.*.local
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+
+# Documentation
+docs/_build/
+*.md
+!README.md
+LICENSE
+
+# Node/Frontend (if building separately)
+node_modules/
+.next/
+.nuxt/
+.cache/
+.parcel-cache/
+
+# Logs
+*.log
+logs/
+
+# Local data
+data/
+!services/mcp/tools-learning/data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets (should never be in context anyway)
+*.pem
+*.key
+secrets/
+.env
+.env.*
+!.env.example
+
+# Models (large files, should be mounted)
+models/
+*.bin
+*.onnx
+*.pt
+*.pth
+*.safetensors
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+.docker/
+
+# Tasks and documentation
+tasks/
+docs/
+*.md
+!README.md
+
+# Infrastructure configs (not needed in app images)
+infrastructure/
+
+# Test data
+tests/fixtures/
+tests/data/
+
+# Jupyter notebooks
+*.ipynb
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db

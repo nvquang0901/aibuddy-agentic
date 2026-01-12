@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-tools-internal"
+version = "0.1.0"
+description = "MCP Tools Internal - datetime and utility tools"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.104.0",
+    "uvicorn>=0.24.0",
+    "pydantic>=2.5.0",
+    "dateparser>=1.2.0",
+    "pytz>=2024.1",
+]
+
+[tool.uv.sources]
+mcp-core = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_tools_internal"]

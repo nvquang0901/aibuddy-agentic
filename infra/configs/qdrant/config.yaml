@@ -1,0 +1,70 @@
+# Qdrant Configuration for AI Buddy Agentic
+# Optimized for Vietnamese text embeddings and hybrid search
+
+log_level: INFO
+
+storage:
+  # Main storage path
+  storage_path: /qdrant/storage
+
+  # Snapshots configuration
+  snapshots_path: /qdrant/snapshots
+
+  # Optimizers configuration
+  optimizers:
+    # Minimum size of a segment
+    default_segment_number: 2
+    # Maximum number of segments to merge at once
+    max_segment_size_kb: 200000
+    # Number of threads for optimization
+    max_optimization_threads: 2
+    # Enable indexing during collection creation
+    indexing_threshold_kb: 20000
+
+service:
+  # gRPC settings
+  grpc_port: 6334
+  enable_tls: false
+
+  # HTTP settings
+  http_port: 6333
+
+  # Maximum request size (100MB for large embeddings)
+  max_request_size_mb: 100
+
+# Telemetry and metrics
+telemetry:
+  disabled: false
+
+# Collection defaults for hybrid search
+collection:
+  # Dense vectors for Vietnamese embeddings (768 dimensions)
+  vectors:
+    size: 768
+    distance: Cosine
+
+  # Enable sparse vectors for BM25
+  sparse_vectors:
+    enabled: true
+
+  # Optimizers
+  optimizer_config:
+    deleted_threshold: 0.2
+    vacuum_min_vector_number: 1000
+    default_segment_number: 2
+    flush_interval_sec: 30
+
+  # HNSW index configuration for fast search
+  hnsw_config:
+    m: 16
+    ef_construct: 100
+    full_scan_threshold: 10000
+    max_indexing_threads: 4
+    on_disk: false
+
+# Performance settings
+performance:
+  # Use memory mapping for large collections
+  mmap_threshold_kb: 1000
+  # Number of parallel searches
+  search_parallelism: 8

@@ -1,0 +1,68 @@
+# Prometheus Configuration for AI Buddy Agentic
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: 'ai-buddy-monitor'
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+rule_files: []
+
+scrape_configs:
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Qdrant metrics
+  - job_name: 'qdrant'
+    static_configs:
+      - targets: ['qdrant:6333']
+    metrics_path: '/metrics'
+
+  # Redis metrics (via redis_exporter)
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis-exporter:9121']
+
+  # MinIO metrics
+  - job_name: 'minio'
+    static_configs:
+      - targets: ['minio:9000']
+    metrics_path: '/minio/v2/metrics/cluster'
+
+  # Application services
+  - job_name: 'orchestrator'
+    static_configs:
+      - targets: ['orchestrator:8000']
+    metrics_path: '/metrics'
+
+  - job_name: 'agent-tutor'
+    static_configs:
+      - targets: ['agent-tutor:8010']
+    metrics_path: '/metrics'
+
+  - job_name: 'mcp-gateway'
+    static_configs:
+      - targets: ['mcp-gateway:8001']
+    metrics_path: '/metrics'
+
+  - job_name: 'mcp-tools-internal'
+    static_configs:
+      - targets: ['mcp-tools-internal:8002']
+    metrics_path: '/metrics'
+
+  - job_name: 'mcp-tools-external'
+    static_configs:
+      - targets: ['mcp-tools-external:8003']
+    metrics_path: '/metrics'
+
+  - job_name: 'mcp-tools-learning'
+    static_configs:
+      - targets: ['mcp-tools-learning:8004']
+    metrics_path: '/metrics'

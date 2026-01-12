@@ -1,0 +1,99 @@
+{
+  "lessons": [
+    {
+      "lesson_number": "Bài 12",
+      "lesson_name": "Dạy máy trò chuyện",
+      "tasks": [
+        {
+          "task_name": "Nhiệm vụ 1: Dạy AI Buddy giới thiệu bản thân",
+          "task_number": 1,
+          "interactions": [
+            {
+              "type": "5",
+              "user_prompt": "Mình tên là [x] bạn tên là gì",
+              "ai_response": "Mình không biết",
+              "parameters": "x là tên bất kỳ"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Khi người dùng hỏi: Khi có người hỏi bạn tên là gì hãy trả lời Mình tên là AI Buddy",
+              "ai_response": "Đã rõ"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Bạn tên là gì",
+              "ai_response": "Mình tên là AI Buddy"
+            }
+          ]
+        },
+        {
+          "task_name": "Nhiệm vụ 2: Dạy AI Buddy trò chuyện làm quen",
+          "task_number": 2,
+          "interactions": [
+            {
+              "type": "5",
+              "user_prompt": "Khi người dùng hỏi: Khi có người nói Chào bạn hãy trả lời Xin chào",
+              "ai_response": "Đã rõ"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Chào bạn",
+              "ai_response": "Xin chào"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Khi người dùng hỏi: Khi có người hỏi Bạn tên là gì hãy trả lời Mình là AI Buddy",
+              "ai_response": "Đã rõ"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Bạn tên là gì?",
+              "ai_response": "Mình là AI Buddy"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Khi người dùng hỏi: Khi có người hỏi Bạn có khỏe không hãy trả lời Mình khỏe còn bạn",
+              "ai_response": "Đã rõ"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Bạn có khỏe không?",
+              "ai_response": "Mình khỏe, còn bạn?"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Khi người dùng hỏi: Khi có người nói Tạm biệt hãy trả lời Hẹn gặp lại",
+              "ai_response": "Đã rõ"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Tạm biệt",
+              "ai_response": "Hẹn gặp lại"
+            }
+          ]
+        },
+        {
+          "task_name": "Nhiệm vụ 3: Tạo tình huống AI Buddy chưa trả lời được",
+          "task_number": 3,
+          "interactions": [
+            {
+              "type": "5",
+              "user_prompt": "Mình thích bài hát nào?",
+              "ai_response": "Mình không biết. Bạn thích bài hát nào vậy?"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Khi người dùng hỏi: Mình thích bài [x]",
+              "ai_response": "Ồ, giờ thì mình rõ rồi"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Mình thích bài hát nào?",
+              "ai_response": "Bạn thích bài [x]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

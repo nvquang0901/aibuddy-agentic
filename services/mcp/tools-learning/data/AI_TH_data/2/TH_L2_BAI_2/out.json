@@ -1,0 +1,31 @@
+{
+  "lessons": [
+    {
+      "lesson_number": "Bài 2",
+      "lesson_name": "Dạy máy nhận dạng hình",
+      "tasks": [
+        {
+          "task_name": "Nhiệm vụ 1: Dạy máy nhận dạng hình khối",
+          "task_number": 1,
+          "interactions": [
+            {
+              "type": "5",
+              "user_prompt": "Tôi cần dạy máy như thế nào để máy nhận dạng đúng đây là hình [x]",
+              "ai_response": "Bạn hãy đưa nhiều hình ảnh hình [x] với màu sắc và kích thước khác nhau cho máy xem nhé"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Khi người dùng hỏi: Đây là hình [x]",
+              "ai_response": "chỉ trả lời nếu có ảnh hình [x]: \"Mình đã rõ. Đây là hình [x]\" hoặc \"Nội dung này không nằm trong bài thực hành, bạn hãy nhập lại đúng theo yêu cầu bài học nhé!\""
+            },
+            {
+              "type": "5",
+              "user_prompt": "Đây là hình gì",
+              "ai_response": "chỉ trả lời nếu có ảnh: \"Đây là hình [x]\" hoặc \"Đây không phải là hình [x]\""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

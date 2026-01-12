@@ -1,0 +1,82 @@
+{
+  "lessons": [
+    {
+      "lesson_number": "Bài 11",
+      "lesson_name": "Dạy máy trả lời theo kịch bản",
+      "tasks": [
+        {
+          "task_name": "Nhiệm vụ 1: Tạo kịch bản hội thoại với AI Buddy",
+          "task_number": 1,
+          "interactions": [
+            {
+              "type": "5",
+              "user_prompt": "Mai tớ đi thi rồi",
+              "ai_response": "Ồ vậy sao?"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Khi người dùng hỏi: Khi nghe Mai tớ đi thi rồi hãy trả lời Chúc bạn làm bài tốt nhé",
+              "ai_response": "Đã rõ"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Mai tớ đi thi rồi",
+              "ai_response": "Chúc bạn làm bài tốt nhé!"
+            }
+          ]
+        },
+        {
+          "task_name": "Nhiệm vụ 2: Dạy máy hiểu cách nói khác nhau",
+          "task_number": 2,
+          "interactions": [
+            {
+              "type": "5",
+              "user_prompt": "Ngày mai tớ thi rồi",
+              "ai_response": "Ồ vậy sao?"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Khi người dùng hỏi: Khi nghe ngày mai tớ thi rồi, hãy nói chúc bạn làm bài tốt nhé!",
+              "ai_response": "Hãy trả lời \"Đã rõ\""
+            },
+            {
+              "type": "5",
+              "user_prompt": "Ngày mai tớ thi rồi",
+              "ai_response": "Chúc bạn làm bài tốt nhé!"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Sáng mai tớ phải đi thi",
+              "ai_response": "Ồ vậy sao?"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Khi người dùng hỏi: Khi nghe Sáng mai tớ phải đi thi, hãy nói Chúc bạn làm bài tốt nhé!",
+              "ai_response": "Hãy trả lời \"Đã rõ\""
+            },
+            {
+              "type": "5",
+              "user_prompt": "Sáng mai tớ phải đi thi",
+              "ai_response": "Chúc bạn làm bài tốt nhé!"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Tớ thi vào ngày mai",
+              "ai_response": "Ồ vậy sao?"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Khi người dùng hỏi: Khi nghe Tớ thi vào ngày mai, hãy nói Chúc bạn làm bài tốt nhé!",
+              "ai_response": "Hãy trả lời \"Đã rõ\""
+            },
+            {
+              "type": "5",
+              "user_prompt": "Tớ thi vào ngày mai",
+              "ai_response": "Chúc bạn làm bài tốt nhé!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

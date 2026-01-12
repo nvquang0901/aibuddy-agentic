@@ -1,0 +1,90 @@
+{
+  "lessons": [
+    {
+      "lesson_number": "Bài 10",
+      "lesson_name": "Cách em trò chuyện với máy",
+      "tasks": [
+        {
+          "task_name": "Nhiệm vụ 1: Dạy AI Buddy hiểu điều em nói",
+          "task_number": 1,
+          "interactions": [
+            {
+              "type": "1",
+              "user_prompt": "Lặp lại theo mình: Bạn có khỏe không?",
+              "ai_response": "Bạn có khỏe không?"
+            },
+            {
+              "type": "1",
+              "user_prompt": "Lặp lại theo mình: Bạn học lớp mấy?",
+              "ai_response": "Bạn học lớp mấy?"
+            },
+            {
+              "type": "1",
+              "user_prompt": "Lặp lại theo mình: Bạn thích học môn gì?",
+              "ai_response": "Bạn thích học môn gì?"
+            }
+          ]
+        },
+        {
+          "task_name": "Nhiệm vụ 2: Tập nói ngắn gọn, rõ ràng với máy",
+          "task_number": 2,
+          "interactions": [
+            {
+              "type": "3",
+              "user_prompt": "Màu đỏ trông như thế nào",
+              "ai_response": "Đây là màu đỏ",
+              "action": {
+                "command": "send_media",
+                "selection_type": "specific",
+                "media_list": [
+                  "/static/1/images/Solid_red.png"
+                ]
+              }
+            },
+            {
+              "type": "1",
+              "user_prompt": "Con mèo kêu thế nào",
+              "ai_response": "Con mèo kêu “Meo meo”"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Mình thích chơi gì",
+              "ai_response": "Mình chưa biết bạn thích gì, hãy cho mình biết nhé"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Khi người dùng hỏi: Mình thích chơi [x]",
+              "ai_response": "Đã rõ. Bạn thích chơi [x]"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Mình thích chơi gì",
+              "ai_response": "Bạn thích chơi [x]"
+            }
+          ]
+        },
+        {
+          "task_name": "Nhiệm vụ 3: Dạy máy theo mẫu hỏi - đáp",
+          "task_number": 3,
+          "interactions": [
+            {
+              "type": "5",
+              "user_prompt": "Cây bút để làm gì?",
+              "ai_response": "Cây bút để viết"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Khi người dùng hỏi: Cây bút để viết và vẽ",
+              "ai_response": "Cây bút để viết và vẽ"
+            },
+            {
+              "type": "5",
+              "user_prompt": "Cây bút để làm gì?",
+              "ai_response": "Cây bút để viết và vẽ"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "lessons": [
+    {
+      "lesson_number": "Bài 6",
+      "lesson_name": "Máy làm theo yêu cầu",
+      "tasks": [
+        {
+          "task_name": "Nhiệm vụ 2: Yêu cầu AI Buddy thực hiện theo lời em nói",
+          "task_number": 2,
+          "interactions": [
+            {
+              "type": "3",
+              "user_prompt": "Kể chuyện cổ tích",
+              "ai_response": "Tấm Cám",
+              "response_title": "Tấm Cám",
+              "action": {
+                "command": "send_story",
+                "media_list": [
+                  "Ngày xưa, có hai chị em cùng cha khác mẹ: chị tên Tấm, em tên Cám. Tấm hiền lành, chăm chỉ, còn Cám lười biếng, được mẹ kế cưng chiều.\n\nMột hôm, hai chị em đi xúc tép. Tấm siêng năng bắt được đầy giỏ, còn Cám thì chẳng được gì. Cám lừa lấy hết phần tép của chị. Tấm chỉ giữ lại được một con cá bống, đem nuôi dưới giếng và hằng ngày cho ăn. Mẹ con Cám phát hiện, giết thịt bống. Tấm khóc, Bụt hiện lên bảo gom xương cá, chôn vào bốn lọ để cầu điều ước.\n\nKhi đến hội, Bụt cho Tấm quần áo đẹp và giày thêu. Trên đường, Tấm làm rơi giày. Nhà vua nhặt được, truyền lệnh ai mang vừa sẽ cưới làm vợ. Chỉ Tấm mang vừa, được rước về cung làm hoàng hậu.\n\nGhen tức, Cám nhiều lần hãm hại chị. Một lần Tấm bị lừa ngã chết khi trèo cau, Cám thay vào cung. Nhưng hồn Tấm hóa thành chim, cây, khung cửi, rồi quả thị, luôn ở bên cạnh vua. Sau cùng, Tấm trở lại thành người, được vua đón về. Mẹ con Cám nhận kết cục bi thảm, cái thiện thắng cái ác."
+                ]
+              }
+            },
+            {
+              "type": "3",
+              "user_prompt": "Bật nhạc thiếu nhi",
+              "ai_response": "AI Buddy phát một bài hát thiếu nhi bất kì (Em yêu trường em, Con cò bé bé, Tập tầm vông, Trống cơm)",
+              "action": {
+                "command": "play_media",
+                "selection_type": "random",
+                "media_list": [
+                  "/static/1/songs/Con-Cò-Bé-Bé.mp3",
+                  "/static/1/songs/Em-Yêu-Trường-Em.mp3",
+                  "/static/1/songs/Tập-Tầm-Vông.mp3",
+                  "/static/1/songs/Trống-Cơm.mp3"
+                ]
+              }
+            },
+            {
+              "type": "4",
+              "user_prompt": "Làm toán",
+              "ai_response": "Hiện random phép tính cộng bất kì 1 chữ số",
+              "action": {
+                "command": "generate_math_problem",
+                "problem_type": "addition",
+                "difficulty": "simple_random"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

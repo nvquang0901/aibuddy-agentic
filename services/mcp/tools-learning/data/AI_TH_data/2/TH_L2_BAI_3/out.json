@@ -1,0 +1,30 @@
+{
+  "lessons": [
+    {
+      "lesson_number": "Bài 3",
+      "lesson_name": "Hiểu được cách máy nhận dạng hình",
+      "tasks": [
+        {
+          "task_name": "Nhiệm vụ 1: Dạy máy bằng giọng nói với AI Buddy",
+          "interactions": [
+            {
+              "type": "2",
+              "user_prompt": "Bạn có biết đây là hình gì không?",
+              "ai_response": "Nhiệm vụ của bạn là **trả lời sai có chủ đích** khi người dùng gửi ảnh hình học. Hãy trả lời sai tên hình học trong ảnh nhưng mô tả màu sắc đúng về nó, ví dụ nếu là hình vuông màu đỏ viền cạnh màu đen thì nói là hình tròn màu đỏ."
+            },
+            {
+              "type": "5",
+              "user_prompt": "Khi người dùng hỏi: Đây là hình [x]",
+              "ai_response": "chỉ trả lời nếu có ảnh hình [x]: \"Mình đã rõ. Đây là hình [x]\" hoặc \"Nội dung này không nằm trong bài thực hành, bạn hãy nhập lại đúng theo yêu cầu bài học nhé!\""
+            },
+            {
+              "type": "5",
+              "user_prompt": "Đây là hình gì",
+              "ai_response": "chỉ trả lời nếu có ảnh: \"Đây là hình [x] và mô tả chính xác màu sắc của hình đó. Ví dụ như nếu nó là hình vuông màu đỏ và viền cạnh màu đen thì trả lời đây là hình vuông màu đỏ có viền cạnh màu đen.\" hoặc \"Đây không phải là hình [x]\""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

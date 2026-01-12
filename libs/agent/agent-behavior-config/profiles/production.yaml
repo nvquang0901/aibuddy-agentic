@@ -1,0 +1,29 @@
+# Production Profile - Maximum Determinism
+# Use this profile for production deployments where consistency is critical
+
+profile: production
+
+# Intent Detection - Use keyword-only for 100% determinism
+intent_detection_mode: keyword
+intent_confidence_threshold: 1.0
+
+# KB Search - Always search for reliability
+kb_search_strategy: always
+kb_prefetch_enabled: true
+kb_max_additional_searches: 0
+
+# Tool Selection - Fixed pipeline, no LLM decisions
+tool_selection_mode: fixed
+
+# ReAct Loop - Disabled for fixed pipeline
+enable_react_loop: false
+max_iterations: 1
+
+# Guardrails - All enabled for safety
+enforce_kb_search_for_learning: true
+enforce_hint_policy: true
+
+# Hint Limits
+max_hints_easy: 2
+max_hints_medium: 3
+max_hints_hard: 4

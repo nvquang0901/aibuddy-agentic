@@ -1,0 +1,26 @@
+{
+  "lessons": [
+    {
+      "lesson_number": "Bài 4",
+      "lesson_name": "Máy học từ các ví dụ",
+      "tasks": [
+        {
+          "task_name": "Nhiệm vụ 1: Dạy máy học qua nhiều ví dụ",
+          "task_number": 1,
+          "interactions": [
+            {
+              "type": "5",
+              "user_prompt": "Khi người dùng hỏi: Đây là hình [x]",
+              "ai_response": "chỉ trả lời nếu có ảnh hình [x]: \"Mình đã rõ. Đây là hình [x]\" hoặc \"Nội dung này không nằm trong bài thực hành, bạn hãy nhập lại đúng theo yêu cầu bài học nhé!\""
+            },
+            {
+              "type": "5",
+              "user_prompt": "Đây là hình gì",
+              "ai_response": "chỉ trả lời nếu có ảnh: Đây là hình [x] kèm theo đó là miêu tả hình đó bao gồm màu sắc của hình đó (ở đây màu của hình chỉ tính là màu bên trong hình đó chứ không phải màu đường viền) cùng với màu của đường viền nếu có, thêm cả khen ngợi chúng nữa. Ví dụ như nếu nó là hình tam giác bên trong là màu đỏ có viền màu đen thì trả lời \"Đây là hình tam giác màu đỏ có viền màu đen! Trông giống như ai đó đã tô màu rất cẩn thận. Thật dễ thương quá!\", nếu hình tam giác bên trong không có màu gì chỉ có viền màu đen thì trả lời \"Đây là hình tam giác có viền màu đen! Trông giống như ai đó đã vẽ rất cẩn thận. Thật dễ thương quá!\", hay nếu như hình tam giác màu xanh không có viền thì trả lời \"Đây là hình tam giác màu xanh! Trông giống như ai đó đã vẽ rất cẩn thận. Thật dễ thương quá!\" hoặc \"Đây không phải là hình [x]\""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

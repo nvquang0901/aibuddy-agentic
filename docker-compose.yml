@@ -1,0 +1,776 @@
+# ============================================
+# DEPLOYMENT CONFIGURATION
+# ============================================
+# Using Compose Specification (no version needed)
+# https://docs.docker.com/compose/compose-file/
+# Use profiles:
+#   - docker-compose --profile infra up -d     # Infrastructure only
+#   - docker-compose --profile app up -d       # App services only
+#   - docker-compose up -d                     # All services
+#
+# Auto-deploy with Watchtower:
+#   - Monitors and auto-updates containers from registry
+#   - Set WATCHTOWER_ENABLED=true in .env
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-deploy: &default-deploy
+  restart_policy:
+    condition: any
+    delay: 5s
+    max_attempts: 3
+    window: 120s
+
+services:
+  # ============================================
+  # AUTO-UPDATE SERVICE (Watchtower)
+  # ============================================
+
+  watchtower:
+    image: containrrr/watchtower:latest
+    container_name: ai-buddy-watchtower
+    profiles:
+      - production
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - WATCHTOWER_CLEANUP=true
+      - WATCHTOWER_POLL_INTERVAL=300
+      - WATCHTOWER_LABEL_ENABLE=true
+      - WATCHTOWER_NOTIFICATIONS=shoutrrr
+      - WATCHTOWER_NOTIFICATION_URL=${WATCHTOWER_NOTIFICATION_URL:-}
+    labels:
+      - "com.centurylinklabs.watchtower.enable=false"
+    restart: always
+    logging: *default-logging
+
+  # ============================================
+  # INFRASTRUCTURE (Using External Services)
+  # ============================================
+  # MongoDB, Redis, Qdrant, MinIO are configured as external services
+  # See .env file for connection details
+
+  # Keep only Kafka as internal service
+  kafka:
+    image: apache/kafka:3.7.0
+    container_name: ai-buddy-kafka
+    profiles:
+      - infra
+      - app
+    ports:
+      - "${KAFKA_PORT:-9092}:9092"
+      - "9093:9093"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: always
+    logging: *default-logging
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  # ============================================
+  # MONITORING
+  # ============================================
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: ai-buddy-prometheus
+    profiles:
+      - monitoring
+    ports:
+      - "${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./infra/configs/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.enable-lifecycle'
+      - '--storage.tsdb.retention.time=15d'
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9090/-/healthy"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: always
+    logging: *default-logging
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: ai-buddy-grafana
+    profiles:
+      - monitoring
+    ports:
+      - "${GRAFANA_PORT:-3001}:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./infra/configs/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/configs/grafana/dashboards:/etc/grafana/dashboards:ro
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-admin123}
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_INSTALL_PLUGINS=redis-datasource
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: always
+    logging: *default-logging
+
+  # ============================================
+  # MCP TOOL SERVERS
+  # ============================================
+
+  mcp-tools-internal:
+    image: ${REGISTRY:-}ai-buddy-mcp-tools-internal:${TAG:-latest}
+    build:
+      context: ./services/mcp/tools-internal
+      dockerfile: Dockerfile
+    container_name: ai-buddy-mcp-tools-internal
+    profiles:
+      - app
+    ports:
+      - "8002:8002"
+    environment:
+      - RELOAD=${RELOAD:-0}
+      - PORT=8002
+      - SCORM_API_URL=${SCORM_API_URL:-}
+      - SCORM_API_KEY=${SCORM_API_KEY:-}
+      - BOOK_API_URL=${BOOK_API_URL:-}
+      - BOOK_API_KEY=${BOOK_API_KEY:-}
+      - WEATHER_API_KEY=${WEATHER_API_KEY:-}
+      - DEFAULT_TIMEZONE=${DEFAULT_TIMEZONE:-Asia/Ho_Chi_Minh}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: always
+    logging: *default-logging
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  mcp-tools-external:
+    image: ${REGISTRY:-}ai-buddy-mcp-tools-external:${TAG:-latest}
+    build:
+      context: ./services/mcp/tools-external
+      dockerfile: Dockerfile
+    container_name: ai-buddy-mcp-tools-external
+    profiles:
+      - app
+    ports:
+      - "8003:8003"
+    environment:
+      - RELOAD=${RELOAD:-0}
+      - PORT=8003
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - TTS_DEFAULT_VOICE=alloy
+      - TTS_MODEL=gpt-4o-mini-tts
+      - STT_MODEL=whisper-1
+      - STT_DEFAULT_LANGUAGE=vi
+      - WEATHER_API_KEY=${WEATHER_API_KEY}
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT:-minio:9000}
+      - MINIO_ACCESS_KEY=${MINIO_ACCESS_KEY:-minioadmin}
+      - MINIO_SECRET_KEY=${MINIO_SECRET_KEY:-minioadmin123}
+      - MINIO_SECURE=${MINIO_SECURE:-false}
+      - MINIO_BUCKET=${MINIO_BUCKET:-aibuddy-books}
+      - LMS_BASE_URL=${LMS_BASE_URL:-http://api-lms-dev.aibuddy.vn}
+      - LMS_API_KEY=${LMS_API_KEY:-}
+    volumes:
+      - tts_temp:/tmp/tts
+      - stt_temp:/tmp/stt
+    # Note: Remove minio dependency when using external MinIO
+    # depends_on:
+    #   minio:
+    #     condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8003/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+      retries: 5
+    restart: always
+    logging: *default-logging
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  mcp-tools-learning:
+    image: ${REGISTRY:-}ai-buddy-mcp-tools-learning:${TAG:-latest}
+    build:
+      context: .
+      dockerfile: services/mcp/tools-learning/Dockerfile
+    container_name: ai-buddy-mcp-tools-learning
+    profiles:
+      - app
+    ports:
+      - "8004:8004"
+    environment:
+      - RELOAD=${RELOAD:-0}
+      - PORT=8004
+      - QDRANT_HOST=${QDRANT_HOST:-http://qdrant}
+      - QDRANT_PORT=${QDRANT_PORT:-6333}
+      - QDRANT_API_KEY=${QDRANT_API_KEY:-}
+      - QDRANT_PREFER_GRPC=${QDRANT_PREFER_GRPC:-true}
+      # Model paths - must match config.py validation_alias
+      - DENSE_MODEL_PATH=/models/Vietnamese_Embedding
+      - SPARSE_MODEL_NAME=${QDRANT_SPARSE_MODEL:-Qdrant/bm25}
+      - MODEL_CACHE_DIR=/models/cache
+      # ONNX model path - 3-5x faster than PyTorch
+      - ONNX_MODEL_PATH=/models/Vietnamese_Embedding_ONNX
+      - RERANKER_ENABLED=false
+      # Embedding cache via Redis - giảm từ 31s xuống <1s cho repeated queries
+      - EMBEDDING_CACHE_ENABLED=true
+      - EMBEDDING_CACHE_TTL=86400
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-}@${REDIS_HOST:-redis}:${REDIS_PORT:-6379}/1
+    volumes:
+      - ./models:/models
+      # Mount source for hot reload (when RELOAD=1)
+      - ./services/mcp/tools-learning/src:/app/src
+      # Mount AI_TH_data for practice content
+      - ./services/mcp/tools-learning/data/AI_TH_data:/app/data/AI_TH_data
+    # Note: Remove qdrant dependency when using external Qdrant
+    # depends_on:
+    #   qdrant:
+    #     condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8004/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 120s
+      retries: 5
+    restart: always
+    logging: *default-logging
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  # ============================================
+  # MCP SERVER (Centralized Tool Management)
+  # Replaces mcp-gateway with dynamic discovery
+  # ============================================
+
+  mcp-gateway:
+    image: ${REGISTRY:-}ai-buddy-mcp-gateway:${TAG:-latest}
+    build:
+      context: .
+      dockerfile: services/mcp/gateway/Dockerfile
+    container_name: ai-buddy-mcp-gateway
+    profiles:
+      - app
+    ports:
+      - "8001:8001"
+    environment:
+      - RELOAD=${RELOAD:-0}
+      - MCP_SERVER_NAME=ai-buddy-mcp
+      - MCP_HOST=0.0.0.0
+      - MCP_PORT=8001
+      - MCP_DISCOVERY_ENABLED=true
+      - MCP_DISCOVERY_INTERVAL=60
+      - MCP_TOOLS_INTERNAL_URL=http://mcp-tools-internal:8002
+      - MCP_TOOLS_EXTERNAL_URL=http://mcp-tools-external:8003
+      - MCP_TOOLS_LEARNING_URL=http://mcp-tools-learning:8004
+      - MCP_ENABLE_INTERNAL=true
+      - MCP_ENABLE_EXTERNAL=true
+      - MCP_ENABLE_LEARNING=true
+      - MCP_ENABLE_LOCAL=true
+      - DEFAULT_TIMEZONE=Asia/Ho_Chi_Minh
+      - LOG_LEVEL=INFO
+    depends_on:
+      mcp-tools-internal:
+        condition: service_healthy
+      mcp-tools-external:
+        condition: service_started
+      mcp-tools-learning:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: always
+    logging: *default-logging
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  # ============================================
+  # ORCHESTRATOR
+  # ============================================
+
+  orchestrator:
+    image: ${REGISTRY:-}ai-buddy-orchestrator:${TAG:-latest}
+    build:
+      context: .
+      dockerfile: services/orchestrator/Dockerfile
+    container_name: ai-buddy-orchestrator
+    profiles:
+      - app
+    ports:
+      - "${ORCHESTRATOR_PORT:-8000}:8000"
+    environment:
+      - RELOAD=${RELOAD:-0}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - LLM_MODEL=${LLM_MODEL:-gpt-3.5-turbo}
+      - REDIS_HOST=${REDIS_HOST:-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - LEARNING_SERVICE_URL=http://learning-adaptation:8020
+      - GOAL_SERVICE_URL=http://goal-tracking:8021
+    depends_on:
+      kafka:
+        condition: service_healthy
+      learning-adaptation:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: always
+    logging: *default-logging
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  # ============================================
+  # LEARNING AND ADAPTATION SERVICE
+  # ============================================
+
+  learning-adaptation:
+    image: ${REGISTRY:-}ai-buddy-learning-adaptation:${TAG:-latest}
+    build:
+      context: .
+      dockerfile: services/learning/adaptation/Dockerfile
+    container_name: ai-buddy-learning-adaptation
+    profiles:
+      - app
+    ports:
+      - "8020:8020"
+    environment:
+      - RELOAD=${RELOAD:-0}
+      - MONGODB_URI=${MONGODB_URI:-mongodb://localhost:27017/ai_buddy}
+      - REDIS_HOST=${REDIS_HOST:-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+    depends_on:
+      kafka:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8020/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: always
+    logging: *default-logging
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  # ============================================
+  # GOAL TRACKING SERVICE
+  # ============================================
+
+  goal-tracking:
+    image: ${REGISTRY:-}ai-buddy-goal-tracking:${TAG:-latest}
+    build:
+      context: .
+      dockerfile: services/learning/goal-tracking/Dockerfile
+    container_name: ai-buddy-goal-tracking
+    profiles:
+      - app
+    ports:
+      - "8021:8021"
+    environment:
+      - RELOAD=${RELOAD:-0}
+      - MONGODB_URI=${MONGODB_URI:-mongodb://localhost:27017/ai_buddy}
+      - REDIS_HOST=${REDIS_HOST:-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - LEARNING_SERVICE_URL=http://learning-adaptation:8020
+    depends_on:
+      kafka:
+        condition: service_healthy
+      learning-adaptation:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8021/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: always
+    logging: *default-logging
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  # ============================================
+  # SUBJECT AGENTS
+  # ============================================
+
+  agent-ttnt:
+    image: ${REGISTRY:-}ai-buddy-agent-ttnt:${TAG:-latest}
+    build:
+      context: .
+      dockerfile: services/agents/ttnt/Dockerfile
+    container_name: ai-buddy-agent-ttnt
+    profiles:
+      - agents
+    ports:
+      - "8011:8001"
+    environment:
+      - RELOAD=${RELOAD:-0}
+      - AGENT_SUBJECT=ttnt
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+      - MCP_GATEWAY_URL=http://mcp-gateway:8001/mcp
+      - REDIS_HOST=${REDIS_HOST:-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+    depends_on:
+      mcp-gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: always
+    logging: *default-logging
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  agent-vhnt:
+    image: ${REGISTRY:-}ai-buddy-agent-vhnt:${TAG:-latest}
+    build:
+      context: .
+      dockerfile: services/agents/vhnt/Dockerfile
+    container_name: ai-buddy-agent-vhnt
+    profiles:
+      - agents
+    ports:
+      - "8012:8003"
+    environment:
+      - RELOAD=${RELOAD:-0}
+      - AGENT_SUBJECT=vhnt
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+      - MCP_GATEWAY_URL=http://mcp-gateway:8001/mcp
+      - REDIS_HOST=${REDIS_HOST:-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+    depends_on:
+      mcp-gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8003/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: always
+    logging: *default-logging
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  agent-htlt:
+    image: ${REGISTRY:-}ai-buddy-agent-htlt:${TAG:-latest}
+    build:
+      context: .
+      dockerfile: services/agents/htlt/Dockerfile
+    container_name: ai-buddy-agent-htlt
+    profiles:
+      - agents
+    ports:
+      - "8013:8002"
+    environment:
+      - RELOAD=${RELOAD:-0}
+      - AGENT_SUBJECT=htlt
+      - AGENT_KB_ONLY=true
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+      - MCP_GATEWAY_URL=http://mcp-gateway:8001/mcp
+      - REDIS_HOST=${REDIS_HOST:-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+    depends_on:
+      mcp-gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: always
+    logging: *default-logging
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  agent-sd:
+    image: ${REGISTRY:-}ai-buddy-agent-sd:${TAG:-latest}
+    build:
+      context: .
+      dockerfile: services/agents/sd/Dockerfile
+    container_name: ai-buddy-agent-sd
+    profiles:
+      - agents
+    ports:
+      - "8014:8004"
+    environment:
+      - RELOAD=${RELOAD:-0}
+      - AGENT_SUBJECT=sd
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+      - MCP_GATEWAY_URL=http://mcp-gateway:8001/mcp
+      - REDIS_HOST=${REDIS_HOST:-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+    depends_on:
+      mcp-gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8004/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: always
+    logging: *default-logging
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  agent-block:
+    image: ${REGISTRY:-}ai-buddy-agent-block:${TAG:-latest}
+    build:
+      context: .
+      dockerfile: services/agents/block/Dockerfile
+    container_name: ai-buddy-agent-block
+    profiles:
+      - agents
+    ports:
+      - "8015:8005"
+    environment:
+      - RELOAD=${RELOAD:-0}
+      - AGENT_SUBJECT=block
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+      - MCP_GATEWAY_URL=http://mcp-gateway:8001/mcp
+      - REDIS_HOST=${REDIS_HOST:-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+    depends_on:
+      mcp-gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8005/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: always
+    logging: *default-logging
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  agent-tutor:
+    image: ${REGISTRY:-}ai-buddy-agent-tutor:${TAG:-latest}
+    build:
+      context: .
+      dockerfile: services/agents/tutor/Dockerfile
+    container_name: ai-buddy-agent-tutor
+    profiles:
+      - agents
+    ports:
+      - "8016:8010"
+    environment:
+      - RELOAD=${RELOAD:-0}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4}
+      - MCP_SERVER_URL=http://mcp-gateway:8001
+      - MONGODB_URI=${MONGODB_URI:-mongodb://localhost:27017/ai_buddy}
+      - QDRANT_HOST=${QDRANT_HOST:-http://qdrant}
+      - QDRANT_PORT=${QDRANT_PORT:-6333}
+      - QDRANT_API_KEY=${QDRANT_API_KEY:-}
+      - QDRANT_PREFER_GRPC=${QDRANT_PREFER_GRPC:-true}
+      - TUTOR_TEACHING_STYLE=socratic
+      - TUTOR_DIFFICULTY=adaptive
+      - TUTOR_LANGUAGE=vi
+    depends_on:
+      mcp-gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8010/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 5
+    restart: always
+    logging: *default-logging
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  agent-summary:
+    image: ${REGISTRY:-}ai-buddy-agent-summary:${TAG:-latest}
+    build:
+      context: .
+      dockerfile: services/agents/summary/Dockerfile
+    container_name: ai-buddy-agent-summary
+    profiles:
+      - agents
+    ports:
+      - "8017:8012"
+    environment:
+      - RELOAD=${RELOAD:-0}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4}
+      - MCP_SERVER_URL=http://mcp-tools-learning:8004
+    depends_on:
+      mcp-tools-learning:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8012/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: always
+    logging: *default-logging
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  agent-interactive-lesson:
+    image: ${REGISTRY:-}ai-buddy-agent-interactive-lesson:${TAG:-latest}
+    build:
+      context: .
+      dockerfile: services/agents/interactive_lesson/Dockerfile
+    container_name: ai-buddy-agent-interactive-lesson
+    profiles:
+      - agents
+    ports:
+      - "8018:8013"
+    environment:
+      - RELOAD=${RELOAD:-0}
+      - MCP_SERVER_URL=http://mcp-tools-external:8003
+    depends_on:
+      mcp-tools-external:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8013/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: always
+    logging: *default-logging
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+  # ============================================
+  # STREAMING API
+  # ============================================
+
+  api-streaming:
+    image: ${REGISTRY:-}ai-buddy-api-streaming:${TAG:-latest}
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    container_name: ai-buddy-api-streaming
+    profiles:
+      - app
+    ports:
+      - "${API_STREAMING_PORT:-8080}:8080"
+    environment:
+      - RELOAD=${RELOAD:-0}
+      - PORT=8080
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4}
+      - MCP_GATEWAY_URL=http://mcp-gateway:8001/mcp
+      - MCP_TOOLS_EXTERNAL_URL=http://mcp-tools-external:8003
+      - REDIS_HOST=${REDIS_HOST:-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+      - JWT_SECRET=${JWT_SECRET:-your-secret-key}
+      - JWT_ALGORITHM=${JWT_ALGORITHM:-HS256}
+      - JWT_ENABLED=${JWT_ENABLED:-true}
+      - USE_OPIK=${USE_OPIK:-false}
+      - OPIK_API_KEY=${OPIK_API_KEY:-}
+      - OPIK_WORKSPACE=${OPIK_WORKSPACE:-default}
+      - OTEL_ENABLED=${OTEL_ENABLED:-false}
+      - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_EXPORTER_OTLP_ENDPOINT:-http://jaeger:4317}
+      - OTEL_SERVICE_NAME=${OTEL_SERVICE_NAME:-ai-buddy-agentic}
+      - RATE_LIMIT_ENABLED=${RATE_LIMIT_ENABLED:-true}
+      # MongoDB for Sessions/Messages persistence (full URI)
+      - MONGODB_URI=${MONGODB_URI:-mongodb://localhost:27017/ai_buddy_be}
+      # MinIO for PDF book storage
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT:-minio:9000}
+      - MINIO_ACCESS_KEY=${MINIO_ACCESS_KEY:-minioadmin}
+      - MINIO_SECRET_KEY=${MINIO_SECRET_KEY:-minioadmin123}
+      - MINIO_SECURE=${MINIO_SECURE:-false}
+      - MINIO_BUCKET=${MINIO_BUCKET:-aibuddy-books}
+    depends_on:
+      mcp-gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: always
+    logging: *default-logging
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
+
+volumes:
+  kafka_data:
+    driver: local
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local
+  embedding_models:
+    driver: local
+  tts_temp:
+    driver: local
+  stt_temp:
+    driver: local
+
+networks:
+  default:
+    name: ai-buddy-network

@@ -1,0 +1,20 @@
+# Ignore models (mounted via volume)
+models/
+src/models/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Tests
+tests/
+
+# IDE
+.vscode/
+.idea/
+
+# Git
+.git/
+.gitignore

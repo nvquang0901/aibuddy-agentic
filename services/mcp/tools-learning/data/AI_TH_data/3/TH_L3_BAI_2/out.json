@@ -1,0 +1,32 @@
+{
+  "lessons": [
+    {
+      "lesson_number": "Bài 2",
+      "lesson_name": "Máy hiểu dữ liệu",
+      "tasks": [
+        {
+          "task_name": "Nhiệm vụ 1: So sánh dể tìm số lớn nhất, số nhỏ nhất trong một danh sách và viết nhận xét",
+          "task_number": 1,
+          "interactions": [
+            {
+              "type": "2",
+              "user_prompt": "Tìm số nhỏ nhất và lớn nhất",
+              "ai_response": "Tớ tìm thấy số nhỏ nhất là [x] và số lớn nhất là [x] đó! Hihi, dễ quá đi!"
+            }
+          ]
+        },
+        {
+          "task_name": "Nhiệm vụ 2: Sắp xếp danh sách tên theo thứ tự bảng chữ cái bằng cách làm thủ công và sử dụng máy tính",
+          "task_number": 2,
+          "interactions": [
+            {
+              "type": "2",
+              "user_prompt": "Sắp xếp",
+              "ai_response": "sắp xếp các từ theo thứ tự bảng chữ cái và trả lời \"Tớ xếp nè: \" + \"Bạn muốn tớ vẽ các bạn ấy cùng nhau không?\""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

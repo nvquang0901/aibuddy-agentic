@@ -1,0 +1,114 @@
+{
+  "lessons": [
+    {
+      "lesson_number": "Bài 8",
+      "lesson_name": "Nói cho máy hiểu",
+      "tasks": [
+        {
+          "task_name": "Nhiệm vụ 1: Bật nhạc bằng câu lệnh",
+          "task_number": 1,
+          "interactions": [
+            {
+              "type": "3",
+              "user_prompt": "Bật bài hát thiếu nhi cho mình đi",
+              "ai_response": "AI Buddy bật ngẫu nhiên 1 trong 3 bài: Em yêu trường em / Bắc kim thang / Trống cơm",
+              "action": {
+                "command": "play_media",
+                "selection_type": "random",
+                "media_list": [
+                  "/static/1/songs/Em-Yêu-Trường-Em.mp3",
+                  "/static/1/songs/Bắc-Kim-Thang.mp3",
+                  "/static/1/songs/Trống-Cơm.mp3"
+                ]
+              }
+            },
+            {
+              "type": "3",
+              "user_prompt": "Cho em nghe bài Em yêu trường em",
+              "ai_response": "AI Buddy bật đúng bài Em yêu trường em",
+              "action": {
+                "command": "play_media",
+                "selection_type": "specific",
+                "media_list": [
+                  "/static/1/songs/Em-Yêu-Trường-Em.mp3"
+                ]
+              }
+            },
+            {
+              "type": "3_flexible",
+              "user_prompt": "bài Tạm biệt búp bê thân yêu",
+              "ai_response": "AI Buddy bật đúng bài Tạm biệt búp bê thân yêu",
+              "action": {
+                "command": "play_media",
+                "selection_type": "specific",
+                "media_list": [
+                  "/static/1/songs/Tạm-Biệt-Búp-Bê-Thân-Yêu.mp3"
+                ]
+              }
+            },
+            {
+              "type": "3",
+              "user_prompt": "Em muốn nghe bài Con cò bé bé của chị Xuân Mai hát",
+              "ai_response": "AI Buddy bật đúng bài Con cò bé bé do ca sĩ Xuân Mai hát",
+              "action": {
+                "command": "play_media",
+                "selection_type": "specific",
+                "media_list": [
+                  "/static/1/songs/Con-Cò-Bé-Bé.mp3"
+                ]
+              }
+            },
+            {
+              "type": "1",
+              "user_prompt": "Tớ muốn nghe nhạc nhẹ hôm qua",
+              "ai_response": "Mình chưa hiểu bạn nói gì. Bạn có thể nói rõ hơn được không?"
+            },
+            {
+              "type": "2",
+              "user_prompt": "nói một câu bất kì",
+              "ai_response": "Hãy trả lời \"Mình chưa hiểu bạn nói gì. Bạn có thể nói rõ hơn được không?\""
+            }
+          ]
+        },
+        {
+          "task_name": "Nhiệm vụ 2: Học toán bằng câu lệnh",
+          "task_number": 2,
+          "interactions": [
+            {
+              "type": "4",
+              "user_prompt": "Em muốn luyện tập phép cộng",
+              "ai_response": "AI Buddy hiển thị các bài toán đơn giản: \"1 + 4 = ?\", \"4 + 3 = ?\", \"6 + 2 = ?\"",
+              "action": {
+                "command": "generate_math_problem",
+                "problem_type": "addition",
+                "difficulty": "simple_random"
+              }
+            },
+            {
+              "type": "4",
+              "user_prompt": "Cho em làm bài toán cộng với số 3",
+              "ai_response": "AI Buddy hiển thị các bài toán với số 3: \"3 + 4 = ?\", \"3 + 1 = ?\", \"3 + 2 = ?\"",
+              "ai_response_text": "Đây là một bài toán cộng với số 3!",
+              "action": {
+                "command": "generate_math_problem",
+                "problem_type": "addition",
+                "fixed_number": 3,
+                "difficulty": "simple_fixed"
+              }
+            },
+            {
+              "type": "2",
+              "user_prompt": "Em thích số [x] nhất",
+              "ai_response": "Mình chưa hiểu bạn nói gì. Bạn có thể nói rõ hơn được không?"
+            },
+            {
+              "type": "2",
+              "user_prompt": "[x] + [x] = [x] đúng không",
+              "ai_response": "nếu phép toán đúng, trả lời \"Đúng rồi.\" và nêu lại phép toán (VD: 122 + 3 = 125). Nếu phép toán sai, chữa phép toán"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

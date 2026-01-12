@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "evaluation"
+version = "0.1.0"
+description = "LLM Evaluation - Quality metrics, hallucination detection, A/B testing, benchmarks, and reporting"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    { name = "AI Buddy Team" }
+]
+
+dependencies = [
+    "pydantic>=2.5.0",
+    "structlog>=24.1.0",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+nlp = [
+    "nltk>=3.8.0",
+    "rouge-score>=0.1.2",
+    "sentence-transformers>=2.2.0",
+]
+ml = [
+    "scikit-learn>=1.4.0",
+    "scipy>=1.12.0",
+]
+viz = [
+    "matplotlib>=3.8.0",
+    "plotly>=5.18.0",
+    "jinja2>=3.1.0",
+]
+all = [
+    "nltk>=3.8.0",
+    "rouge-score>=0.1.2",
+    "sentence-transformers>=2.2.0",
+    "scikit-learn>=1.4.0",
+    "scipy>=1.12.0",
+    "matplotlib>=3.8.0",
+    "plotly>=5.18.0",
+    "jinja2>=3.1.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evaluation"]
